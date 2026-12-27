@@ -13,7 +13,10 @@
     skillsAnimated: false,
     isManualPrintPreview: false,
     bootTimerIds: [],
-    typeTimerId: null
+    typeTimerId: null,
+    bgmVolume: 0.18,
+    userMutedAudio: false,
+    audioFadeRaf: null
   };
 
   const els = {
@@ -23,6 +26,10 @@
     skipBootBtn: document.getElementById("skip-boot-btn"),
     replayBootBtn: document.getElementById("replay-boot-btn"),
     toggleCrtBtn: document.getElementById("toggle-crt-btn"),
+    bgmAudio: document.getElementById("bgm-audio"),
+    audioToggleBtn: document.getElementById("audio-toggle-btn"),
+    audioBtnLabel: document.getElementById("audio-btn-label"),
+    bgmVolume: document.getElementById("bgm-volume"),
     openPrintBtn: document.getElementById("open-print-btn"),
     heroPrintBtn: document.getElementById("hero-print-btn"),
     printToolbar: document.getElementById("print-toolbar"),
@@ -656,6 +663,114 @@
     }
   }
 
+  function setupAudio() {
+    const audio = els.bgmAudio;
+    const toggleBtn = els.audioToggleBtn;
+    const label = els.audioBtnLabel;
+    const slider = els.bgmVolume;
+    if (!audio || !toggleBtn || !label) return;
+
+    audio.volume = state.bgmVolume;
+
+    function updateAudioUI(mode) {
+      toggleBtn.classList.remove("is-playing", "is-waiting");
+      if (mode === "playing") {
+        toggleBtn.classList.add("is-playing");
+        label.textContent = "Nhạc: BẬT";
+      } else if (mode === "waiting") {
+        toggleBtn.classList.add("is-waiting");
+        label.textContent = "Nhạc: CHẠM BẬT";
+      } else {
+        label.textContent = "Nhạc: TẮT";
+      }
+    }
+
+    function fadeVolumeTo(target) {
+      if (state.audioFadeRaf) cancelAnimationFrame(state.audioFadeRaf);
+      const startVol = audio.volume;
+      const startTime = performance.now();
+      const duration = 1100;
+
+      function step(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        audio.volume = Math.max(0, Math.min(0.5, startVol + (target - startVol) * t));
+        if (t < 1 && !audio.paused) {
+          state.audioFadeRaf = requestAnimationFrame(step);
+        } else {
+          state.audioFadeRaf = null;
+        }
+      }
+
+      state.audioFadeRaf = requestAnimationFrame(step);
+    }
+
+    function tryStartAudio(isUserGesture) {
+      if (state.userMutedAudio && !isUserGesture) return;
+      audio.volume = 0;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            state.userMutedAudio = false;
+            updateAudioUI("playing");
+            fadeVolumeTo(state.bgmVolume);
+          })
+          .catch(() => {
+            updateAudioUI("waiting");
+          });
+      }
+    }
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (audio.paused) {
+        state.userMutedAudio = false;
+        if (state.bgmVolume <= 0.01) {
+          state.bgmVolume = 0.18;
+          if (slider) slider.value = "0.18";
+        }
+        tryStartAudio(true);
+        showToast("ĐÃ BẬT NHẠC NỀN TEMPAD (ÂM LƯỢNG VỪA NGHE)");
+      } else {
+        state.userMutedAudio = true;
+        if (state.audioFadeRaf) cancelAnimationFrame(state.audioFadeRaf);
+        audio.pause();
+        updateAudioUI("off");
+        showToast("ĐÃ TẠM DỪNG NHẠC NỀN");
+      }
+    });
+
+    if (slider) {
+      slider.addEventListener("input", () => {
+        state.bgmVolume = Number(slider.value);
+        if (state.audioFadeRaf) cancelAnimationFrame(state.audioFadeRaf);
+        audio.volume = state.bgmVolume;
+        if (state.bgmVolume > 0 && audio.paused && !state.userMutedAudio) {
+          tryStartAudio(true);
+        } else if (state.bgmVolume === 0 && !audio.paused) {
+          updateAudioUI("off");
+        } else if (!audio.paused) {
+          updateAudioUI("playing");
+        }
+      });
+    }
+
+    // Tự động bật êm dịu ở thao tác chạm/bấm đầu tiên nếu trình duyệt chặn autoplay
+    function onFirstGesture(e) {
+      if (toggleBtn.contains(e.target)) return;
+      if (audio.paused && !state.userMutedAudio) {
+        tryStartAudio(false);
+      }
+      window.removeEventListener("pointerdown", onFirstGesture, true);
+      window.removeEventListener("keydown", onFirstGesture, true);
+    }
+
+    window.addEventListener("pointerdown", onFirstGesture, true);
+    window.addEventListener("keydown", onFirstGesture, true);
+
+    tryStartAudio(false);
+  }
+
   /* ---------------- KHỞI CHẠY ---------------- */
   renderHero();
   renderTimeline();
@@ -666,6 +781,7 @@
   setupCardTilt();
   setupScrollReveal();
   setupControls();
+  setupAudio();
   initTimelineParticles();
   runBootSequence(false);
 })();
