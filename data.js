@@ -19,13 +19,15 @@ window.CV_DATA = {
     roleHeadline: "Tổ Chức Sự Kiện • Hậu Cần & Sân Khấu • Quản Trị Marketing",
     dob: "03/04/2005",
     age: "21 tuổi",
-    school: "Đại học Khánh Hòa (Nha Trang)",
+    school: "Đại học Khánh Hòa (từ 2023)",
     major: "Quản trị Marketing",
+    targetRole: "Tổ chức sự kiện / Sales Marketing",
+    availability: "Đang tìm việc",
     location: "Nha Trang, Khánh Hòa",
     tvaPortrait: "assets/tva-portrait.png",
     formalPortrait: "assets/formal-portrait.jpg",
     summary:
-      "Sinh viên ngành Quản trị Marketing tại Đại học Khánh Hòa, kết hợp tư duy truyền thông với kinh nghiệm hậu cần thực chiến tại Azumi Cosplay Nha Trang và bản lĩnh sân khấu qua 3 lần biểu diễn guitar điện trong các show âm nhạc. Chủ động sử dụng CapCut và Code AI để tăng tốc sản xuất nội dung và công cụ vận hành sự kiện."
+      "Sinh viên ngành Quản trị Marketing tại Đại học Khánh Hòa, kết hợp tư duy truyền thông với kinh nghiệm hậu cần thực chiến tại Azumi Cosplay Nha Trang và bản lĩnh sân khấu qua 3 lần biểu diễn guitar điện trong các show âm nhạc. Chủ động sử dụng CapCut và Code AI để tăng tốc sản xuất nội dung và công cụ vận hành sự kiện. Đang tìm vị trí Tổ chức sự kiện hoặc Sales Marketing."
   },
 
   timeline: [
@@ -45,7 +47,6 @@ window.CV_DATA = {
         "Hỗ trợ điều phối hậu trường cho cosplayer, khách mời và khu vực check-in/hoạt động.",
         "Phối hợp xử lý nhanh các tình huống phát sinh tại hiện trường để giữ đúng tiến độ chương trình."
       ],
-      editableNote: "Gợi ý: Bạn có thể thêm số lượng khách tham gia hoặc tên mùa Azumi cụ thể tại data.js.",
       tags: ["Hậu cần sự kiện", "Điều phối hiện trường", "Làm việc nhóm"]
     },
     {
@@ -60,22 +61,23 @@ window.CV_DATA = {
       summary:
         "Trực tiếp đứng trên sân khấu biểu diễn guitar điện qua 3 chương trình âm nhạc, tích lũy cảm quan sân khấu sắc bén và khả năng phối hợp nhịp nhàng cùng ban tổ chức và đội kỹ thuật âm thanh.",
       highlights: [
+        "Biểu diễn tại Acoustic Night, Kh'om Coffee × Lông Bông band (08/06/2025).",
         "Tham gia tổng duyệt (soundcheck), canh chỉnh tín hiệu nhạc cụ và phối hợp cue sân khấu cùng bộ phận âm thanh – ánh sáng.",
         "Giữ vững tâm lý, khuấy động không khí và kết nối cảm xúc khán giả trong môi trường biểu diễn trực tiếp.",
         "Hiểu rõ trải nghiệm của người đứng trên sân khấu để hỗ trợ nghệ sĩ tốt hơn khi đứng ở vai trò ban tổ chức."
       ],
       subEvents: [
         {
-          label: "Show Âm Nhạc #01",
-          detail: "Biểu diễn Guitar điện — [Có thể điền tên show / địa điểm tại data.js]"
+          label: "Acoustic Night — 08/06/2025",
+          detail: "Kh'om Coffee × Lông Bông band • 8/24 Nguyễn Thiện Thuật • 19:00 – 21:00",
+          image: "assets/show-khom-acoustic-night.jpg",
+          alt: "Poster Acoustic Night của Kh'om Coffee và Lông Bông band, tối Chủ nhật 08/06/2025"
         },
         {
-          label: "Show Âm Nhạc #02",
-          detail: "Biểu diễn Guitar điện — [Có thể điền tên show / địa điểm tại data.js]"
-        },
-        {
-          label: "Show Âm Nhạc #03",
-          detail: "Biểu diễn Guitar điện — [Có thể điền tên show / địa điểm tại data.js]"
+          label: "Tư liệu biểu diễn",
+          detail: "Đêm nhạc acoustic trong không gian nhỏ",
+          image: "assets/show-bieu-dien.jpg",
+          alt: "Ban nhạc biểu diễn acoustic trong nhà, gồm guitar, bass và giọng hát"
         }
       ],
       tags: ["Guitar điện", "Soundcheck", "Bản lĩnh sân khấu"]
@@ -83,7 +85,7 @@ window.CV_DATA = {
     {
       id: "khu-marketing",
       code: "HỌC VẤN #03 // SACRED-ACADEMICS",
-      period: "Đang theo học",
+      period: "2023 – nay",
       branchType: "Học thuật & Chiến lược",
       title: "Đại Học Khánh Hòa (Nha Trang)",
       role: "Sinh viên ngành Quản trị Marketing",

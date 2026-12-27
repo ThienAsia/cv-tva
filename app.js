@@ -179,6 +179,8 @@
     }
 
     const metaItems = [
+      { label: "Nhiệm vụ tiếp theo", value: data.profile.targetRole },
+      { label: "Trạng thái", value: data.profile.availability },
       { label: "Ngày sinh", value: `${data.profile.dob} (${data.profile.age})` },
       { label: "Trường học", value: data.profile.school },
       { label: "Chuyên ngành", value: data.profile.major },
@@ -314,6 +316,7 @@
             .map(
               (sub) => `
             <div class="sub-event-card">
+              ${sub.image ? `<img src="${escapeHtml(sub.image)}" alt="${escapeHtml(sub.alt)}" loading="lazy" />` : ""}
               <strong>${escapeHtml(sub.label)}</strong>
               <span>${escapeHtml(sub.detail)}</span>
             </div>`

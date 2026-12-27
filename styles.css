@@ -1109,7 +1109,7 @@ body.boot-locked {
 
 .sub-events-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 14px;
 }
@@ -1119,6 +1119,14 @@ body.boot-locked {
   border-radius: 6px;
   border: 1px dashed var(--border-amber);
   background: rgba(255, 146, 46, 0.06);
+}
+
+.sub-event-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 6px;
 }
 
 .sub-event-card strong {
@@ -1648,7 +1656,7 @@ body.print-preview .hero-role {
 }
 
 body.print-preview .meta-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 8px;
 }
@@ -1829,7 +1837,7 @@ body.print-preview .contact-value {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 7mm 9mm;
   }
 
   .print-toolbar {
@@ -1847,6 +1855,20 @@ body.print-preview .contact-value {
     margin: 0;
     padding: 0;
     box-shadow: none;
+    zoom: 0.84;
+    gap: 8px;
+  }
+
+  body.print-preview .meta-chip-value,
+  body.print-preview .contact-value {
+    display: block;
+    line-height: 1.35;
+  }
+
+  body.print-preview .print-exp-item,
+  body.print-preview .skill-card,
+  body.print-preview .adv-card {
+    break-inside: avoid;
   }
 }
 
