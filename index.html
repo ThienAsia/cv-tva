@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TVA Variant Hồ Sơ // Nguyễn Lê Thiên Á — Tổ Chức Sự Kiện & Quản Trị Marketing</title>
+  <meta
+    name="description"
+    content="CV tương tác phong cách Loki TVA của Nguyễn Lê Thiên Á — Tổ chức sự kiện (Azumi Cosplay Nha Trang), Biểu diễn Guitar điện (3 shows), Quản trị Marketing (ĐH Khánh Hòa)."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="crt-enabled">
+  <!-- Lớp nhiễu & quét dòng CRT cổ điển -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="crt-vignette" aria-hidden="true"></div>
+
+  <!-- Màn hình khởi động TemPad -->
+  <div id="boot-overlay" class="boot-overlay" role="dialog" aria-label="Khởi tạo hồ sơ TemPad TVA">
+    <div class="boot-beam" aria-hidden="true"></div>
+    <div class="boot-terminal">
+      <div class="boot-header">
+        <span class="boot-dot"></span>
+        <span>HỆ THỐNG TEMPAD // BỘ PHẬN HỒ SƠ BIẾN THỂ</span>
+      </div>
+      <div id="boot-lines" class="boot-lines"></div>
+      <div class="boot-progress-track">
+        <div id="boot-progress-bar" class="boot-progress-bar"></div>
+      </div>
+      <button id="skip-boot-btn" type="button" class="tva-btn tva-btn-ghost boot-skip-btn">
+        Bỏ qua khởi động [ESC]
+      </button>
+    </div>
+  </div>
+
+  <!-- Thanh điều khiển khi xem trước bản In A4 -->
+  <div id="print-toolbar" class="print-toolbar" hidden>
+    <div class="print-toolbar-inner">
+      <div class="print-toolbar-info">
+        <strong>CHẾ ĐỘ BẢN IN CV (A4)</strong>
+        <span>Nền trắng sạch sẽ, tối ưu gửi nhà tuyển dụng</span>
+      </div>
+      <div class="print-toolbar-actions">
+        <label class="print-photo-toggle">
+          <input id="print-use-tva-photo" type="checkbox" />
+          <span>Dùng ảnh thẻ TVA thay ảnh gốc</span>
+        </label>
+        <button id="trigger-print-btn" type="button" class="tva-btn tva-btn-primary">
+          In / Lưu PDF ngay
+        </button>
+        <button id="exit-print-btn" type="button" class="tva-btn tva-btn-ghost">
+          Quay lại giao diện TVA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh điều hướng TemPad -->
+  <header id="top-nav" class="top-nav">
+    <div class="nav-container">
+      <a href="#hero-section" class="brand-lockup" aria-label="Về đầu trang hồ sơ TVA">
+        <svg class="tva-emblem" viewBox="0 0 84 40" width="68" height="32" aria-hidden="true">
+          <rect x="2" y="2" width="80" height="36" rx="5" fill="#1E140B" stroke="#FF922E" stroke-width="2.5" />
+          <path d="M12 11 H29 M20.5 11 V29" stroke="#FF922E" stroke-width="4" stroke-linecap="square" />
+          <path d="M33 11 L42 29 L51 11" fill="none" stroke="#FF922E" stroke-width="4" stroke-linejoin="miter" />
+          <path d="M54 29 L63 11 L72 29 M57.5 23 H68.5" fill="none" stroke="#FF922E" stroke-width="3.6" stroke-linejoin="miter" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-code" id="nav-variant-code">TVA-030405-NA</span>
+          <span class="brand-status">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span id="nav-status-text">DÒNG THỜI GIAN ỔN ĐỊNH</span>
+          </span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng hồ sơ">
+        <a href="#hero-section" class="nav-link is-active">Hồ Sơ</a>
+        <a href="#timeline-section" class="nav-link">Dòng Thời Gian</a>
+        <a href="#skills-section" class="nav-link">Năng Lực</a>
+        <a href="#advantage-section" class="nav-link">Điểm Mạnh</a>
+        <a href="#contact-section" class="nav-link">Liên Hệ</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="toggle-crt-btn" type="button" class="tva-btn tva-btn-mini" title="Bật hoặc tắt hiệu ứng màn hình CRT">
+          CRT: BẬT
+        </button>
+        <button id="replay-boot-btn" type="button" class="tva-btn tva-btn-mini" title="Chạy lại hiệu ứng khởi động TemPad">
+          Intro
+        </button>
+        <button id="open-print-btn" type="button" class="tva-btn tva-btn-primary tva-btn-mini">
+          Xem Bản In / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="cv-main" class="cv-shell">
+    <!-- PHẦN MỞ ĐẦU: THẺ ĐỊNH DANH VARIANT -->
+    <section id="hero-section" class="hero-section tva-panel">
+      <div class="panel-corner tl" aria-hidden="true"></div>
+      <div class="panel-corner tr" aria-hidden="true"></div>
+      <div class="panel-corner bl" aria-hidden="true"></div>
+      <div class="panel-corner br" aria-hidden="true"></div>
+
+      <div class="hero-grid">
+        <!-- Cột trái: Thẻ ID Variant tương tác 3D -->
+        <div class="variant-card-stage">
+          <article id="variant-card" class="variant-card" aria-label="Thẻ định danh Variant TVA">
+            <div class="variant-card-glare" aria-hidden="true"></div>
+            <div class="variant-card-header">
+              <span>HỒ SƠ BIẾN THỂ</span>
+              <span id="card-variant-id">030405-NA</span>
+            </div>
+
+            <div class="variant-photo-frame">
+              <img
+                id="portrait-img"
+                src="assets/tva-portrait.png"
+                alt="Ảnh thẻ phong cách TVA của Nguyễn Lê Thiên Á"
+                class="portrait-img"
+              />
+              <div class="scan-laser" aria-hidden="true"></div>
+              <div class="photo-reticle" aria-hidden="true">
+                <span>REC // KH-NT</span>
+                <span>TỈ LỆ 3:4</span>
+              </div>
+            </div>
+
+            <div class="variant-card-footer">
+              <div class="variant-barcode" aria-hidden="true">
+                <svg viewBox="0 0 180 28" width="100%" height="26">
+                  <g fill="#FF922E">
+                    <rect x="2" y="2" width="3" height="24" />
+                    <rect x="8" y="2" width="1.5" height="24" />
+                    <rect x="13" y="2" width="4" height="24" />
+                    <rect x="20" y="2" width="2" height="24" />
+                    <rect x="26" y="2" width="5" height="24" />
+                    <rect x="34" y="2" width="2" height="24" />
+                    <rect x="39" y="2" width="1.5" height="24" />
+                    <rect x="44" y="2" width="4" height="24" />
+                    <rect x="52" y="2" width="3" height="24" />
+                    <rect x="58" y="2" width="1.5" height="24" />
+                    <rect x="63" y="2" width="5" height="24" />
+                    <rect x="72" y="2" width="2" height="24" />
+                    <rect x="78" y="2" width="4" height="24" />
+                    <rect x="85" y="2" width="2" height="24" />
+                    <rect x="91" y="2" width="3" height="24" />
+                    <rect x="98" y="2" width="1.5" height="24" />
+                    <rect x="104" y="2" width="4" height="24" />
+                    <rect x="112" y="2" width="2.5" height="24" />
+                    <rect x="118" y="2" width="5" height="24" />
+                    <rect x="127" y="2" width="2" height="24" />
+                    <rect x="133" y="2" width="3.5" height="24" />
+                    <rect x="140" y="2" width="1.5" height="24" />
+                    <rect x="145" y="2" width="4" height="24" />
+                    <rect x="153" y="2" width="2" height="24" />
+                    <rect x="159" y="2" width="4.5" height="24" />
+                    <rect x="167" y="2" width="2" height="24" />
+                    <rect x="173" y="2" width="5" height="24" />
+                  </g>
+                </svg>
+              </div>
+              <div class="variant-seal-wrap">
+                <div id="tva-stamp" class="tva-stamp">
+                  <span>ĐÃ XÁC NHẬN</span>
+                  <small>TVA // TIMELINE</small>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Cột phải: Thông tin cá nhân & Giới thiệu -->
+        <div class="hero-content">
+          <div class="eyebrow-row">
+            <span class="eyebrow-badge" id="hero-division">PHÒNG ĐIỀU PHỐI SỰ KIỆN & TRUYỀN THÔNG</span>
+            <span class="eyebrow-code" id="hero-branch">NHÁNH CHÍNH // NHA TRANG - VN</span>
+          </div>
+
+          <h1 id="hero-name" class="hero-name">NGUYỄN LÊ THIÊN Á</h1>
+          <p id="hero-role" class="hero-role">
+            Tổ Chức Sự Kiện • Hậu Cần & Sân Khấu • Quản Trị Marketing
+          </p>
+
+          <div class="meta-grid" id="hero-meta-grid"></div>
+
+          <div class="summary-terminal">
+            <div class="terminal-bar">
+              <span>BẢN TÓM TẮT HỒ SƠ BIẾN THỂ</span>
+              <span class="terminal-live">TRỰC TIẾP</span>
+            </div>
+            <p id="hero-summary" class="hero-summary"></p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#timeline-section" class="tva-btn tva-btn-primary">
+              Khám Phá Dòng Thời Gian
+            </a>
+            <button id="hero-print-btn" type="button" class="tva-btn tva-btn-ghost">
+              Xuất CV Bản In (PDF)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 1: SACRED TIMELINE KINH NGHIỆM & HỌC VẤN -->
+    <section id="timeline-section" class="timeline-section tva-panel">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">MÔ HÌNH SACRED TIMELINE // HỒ SƠ HOẠT ĐỘNG</span>
+          <h2 class="section-title">Dòng Thời Gian Kinh Nghiệm & Học Vấn</h2>
+        </div>
+        <p class="section-hint">Nhấp vào từng nhánh biến cố để mở chi tiết hồ sơ thực chiến</p>
+      </div>
+
+      <!-- Khung đồ họa SVG Sacred Timeline + hạt năng lượng Canvas -->
+      <div class="sacred-visual-box" aria-hidden="true">
+        <canvas id="timeline-particles" class="timeline-particles"></canvas>
+        <svg id="sacred-svg" class="sacred-svg" viewBox="0 0 1000 170" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="sacredGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#D85A1A" stop-opacity="0.2" />
+              <stop offset="20%" stop-color="#FF922E" stop-opacity="1" />
+              <stop offset="50%" stop-color="#FFD08A" stop-opacity="1" />
+              <stop offset="80%" stop-color="#49DFAF" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#FF922E" stop-opacity="0.2" />
+            </linearGradient>
+            <filter id="amberGlow" x="-10%" y="-40%" width="120%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Trục Dòng Thời Gian Thiêng chính -->
+          <path
+            class="sacred-spine-bg"
+            d="M 20 85 C 240 85, 340 85, 500 85 C 660 85, 760 85, 980 85"
+          />
+          <path
+            class="sacred-spine"
+            d="M 20 85 C 240 85, 340 85, 500 85 C 660 85, 760 85, 980 85"
+            stroke="url(#sacredGrad)"
+            filter="url(#amberGlow)"
+          />
+
+          <!-- Các nhánh phân tách (Nexus Branches) ứng với 3 mốc -->
+          <path
+            id="branch-path-0"
+            class="nexus-branch is-active"
+            d="M 180 85 C 220 85, 240 34, 320 34 L 385 34"
+          />
+          <path
+            id="branch-path-1"
+            class="nexus-branch"
+            d="M 480 85 C 520 85, 540 136, 620 136 L 690 136"
+          />
+          <path
+            id="branch-path-2"
+            class="nexus-branch"
+            d="M 760 85 C 800 85, 825 36, 895 36 L 960 36"
+          />
+
+          <!-- Điểm nút trên trục -->
+          <circle id="branch-dot-0" class="nexus-dot is-active" cx="180" cy="85" r="7" />
+          <circle id="branch-dot-1" class="nexus-dot" cx="480" cy="85" r="7" />
+          <circle id="branch-dot-2" class="nexus-dot" cx="760" cy="85" r="7" />
+        </svg>
+      </div>
+
+      <div class="timeline-layout">
+        <div id="timeline-selector" class="timeline-selector" role="tablist" aria-label="Chọn mốc kinh nghiệm"></div>
+        <article id="timeline-detail" class="timeline-detail" role="tabpanel" aria-live="polite"></article>
+      </div>
+
+      <!-- Bản đầy đủ tất cả các mốc chỉ hiển thị khi In A4 -->
+      <div id="timeline-print-all" class="timeline-print-all" aria-hidden="true"></div>
+    </section>
+
+    <!-- PHẦN 2: BỘ CÔNG CỤ & NĂNG LỰC TEMPAD -->
+    <section id="skills-section" class="skills-section tva-panel">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">TRANG BỊ TEMPAD // BỘ KỸ NĂNG CHUYÊN MÔN</span>
+          <h2 class="section-title">Năng Lực Tổ Chức, Sân Khấu & Công Nghệ</h2>
+        </div>
+        <div id="skill-filters" class="skill-filters" role="tablist" aria-label="Lọc nhóm kỹ năng">
+          <button type="button" class="filter-chip is-active" data-filter="all">Tất cả</button>
+          <button type="button" class="filter-chip" data-filter="events">Sự kiện & Hậu cần</button>
+          <button type="button" class="filter-chip" data-filter="marketing">Marketing & Sân khấu</button>
+          <button type="button" class="filter-chip" data-filter="tech">Công cụ & Code AI</button>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="skills-grid"></div>
+    </section>
+
+    <!-- PHẦN 3: LỢI THẾ BIẾN THỂ ĐỘC BẢN -->
+    <section id="advantage-section" class="advantage-section tva-panel">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">PHÂN TÍCH GIÁ TRỊ CỘNG HƯỞNG</span>
+          <h2 class="section-title">Điểm Khác Biệt Của Thiên Á</h2>
+        </div>
+      </div>
+      <div id="advantages-grid" class="advantages-grid"></div>
+    </section>
+
+    <!-- PHẦN 4: TRẠM LIÊN HỆ TEMPAD -->
+    <section id="contact-section" class="contact-section tva-panel">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">TRẠM PHÁT TÍN HIỆU TEMPAD // KẾT NỐI TRỰC TIẾP</span>
+          <h2 class="section-title">Liên Hệ Hợp Tác & Tuyển Dụng</h2>
+        </div>
+        <p class="section-hint">Bấm sao chép nhanh hoặc mở liên kết trực tiếp</p>
+      </div>
+      <div id="contacts-grid" class="contacts-grid"></div>
+    </section>
+  </main>
+
+  <footer class="tva-footer">
+    <div class="footer-inner">
+      <span>HỒ SƠ BIẾN THỂ TVA-030405-NA // NGUYỄN LÊ THIÊN Á</span>
+      <span>Tùy chỉnh dữ liệu trực tiếp trong tệp <code>data.js</code></span>
+    </div>
+  </footer>
+
+  <!-- Linh vật đồng hồ Chrono-Guide phong cách TVA (SVG tự vẽ) -->
+  <div id="chrono-mascot" class="chrono-mascot">
+    <div id="mascot-bubble" class="mascot-bubble" hidden>
+      <div class="mascot-bubble-title">TRỢ LÝ THỜI GIAN TVA</div>
+      <p>
+        Chào bạn! Bạn có thể bấm vào từng mốc trên <strong>Dòng Thời Gian</strong> để xem chi tiết, hoặc bấm nút bên dưới để xuất CV bản trắng 1 trang A4 gửi nhà tuyển dụng.
+      </p>
+      <div class="mascot-bubble-actions">
+        <button id="mascot-print-btn" type="button" class="tva-btn tva-btn-primary tva-btn-mini">
+          Xuất PDF ngay
+        </button>
+        <button id="mascot-close-btn" type="button" class="tva-btn tva-btn-ghost tva-btn-mini">
+          Đóng
+        </button>
+      </div>
+    </div>
+
+    <button id="mascot-trigger" type="button" class="mascot-trigger" title="Mở trợ lý hồ sơ TVA" aria-label="Trợ lý đồng hồ TVA">
+      <svg class="chrono-svg" viewBox="0 0 100 112" width="70" height="78" aria-hidden="true">
+        <!-- Chân & tay cổ điển -->
+        <path d="M38 88 V103 H31 M62 88 V103 H69" stroke="#FF922E" stroke-width="5" stroke-linecap="round" fill="none" />
+        <path d="M16 56 Q6 62 12 72 M84 56 Q94 62 88 72" stroke="#FF922E" stroke-width="5" stroke-linecap="round" fill="none" />
+        <!-- Thân đồng hồ cam -->
+        <circle cx="50" cy="50" r="38" fill="#1E140B" stroke="#FF922E" stroke-width="5" />
+        <circle cx="50" cy="50" r="31" fill="#FF922E" />
+        <circle cx="50" cy="50" r="25" fill="#F6DFB5" stroke="#B65414" stroke-width="2" />
+        <!-- Vạch số đồng hồ -->
+        <g stroke="#7A340C" stroke-width="2" stroke-linecap="round">
+          <line x1="50" y1="27" x2="50" y2="31" />
+          <line x1="50" y1="69" x2="50" y2="73" />
+          <line x1="27" y1="50" x2="31" y2="50" />
+          <line x1="69" y1="50" x2="73" y2="50" />
+        </g>
+        <!-- Mắt chớp -->
+        <ellipse class="mascot-eye" cx="41" cy="43" rx="3.2" ry="4.5" fill="#2A1608" />
+        <ellipse class="mascot-eye" cx="59" cy="43" rx="3.2" ry="4.5" fill="#2A1608" />
+        <!-- Nụ cười & kim đồng hồ -->
+        <path d="M40 58 Q50 65 60 58" fill="none" stroke="#2A1608" stroke-width="2.5" stroke-linecap="round" />
+        <line class="clock-hand-hour" x1="50" y1="50" x2="50" y2="37" stroke="#B65414" stroke-width="2.5" stroke-linecap="round" />
+        <line class="clock-hand-minute" x1="50" y1="50" x2="62" y2="50" stroke="#2A1608" stroke-width="2" stroke-linecap="round" />
+        <circle cx="50" cy="50" r="2.6" fill="#2A1608" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Thông báo Toast kiểu TVA -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
