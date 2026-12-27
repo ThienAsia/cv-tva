@@ -24,6 +24,7 @@
     bootLines: document.getElementById("boot-lines"),
     bootProgressBar: document.getElementById("boot-progress-bar"),
     skipBootBtn: document.getElementById("skip-boot-btn"),
+    enterMutedBtn: document.getElementById("enter-muted-btn"),
     replayBootBtn: document.getElementById("replay-boot-btn"),
     toggleCrtBtn: document.getElementById("toggle-crt-btn"),
     bgmAudio: document.getElementById("bgm-audio"),
@@ -112,39 +113,28 @@
     state.bootTimerIds = [];
   }
 
-  function finishBoot() {
+  function finishBoot(withAudio) {
     clearBootTimers();
     if (els.bootOverlay) {
       els.bootOverlay.classList.add("is-hidden");
     }
-    try {
-      sessionStorage.setItem("tva_boot_seen", "1");
-    } catch (_) {
-      // Bỏ qua nếu trình duyệt chặn sessionStorage ở file://
+    document.body.classList.remove("boot-locked");
+    if (withAudio && typeof state.startBgm === "function") {
+      state.startBgm();
+    } else if (withAudio === false && typeof state.muteBgm === "function") {
+      state.muteBgm();
     }
     triggerStampAndSummary();
   }
 
-  function runBootSequence(forceReplay) {
+  function runBootSequence() {
     clearBootTimers();
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("tva_boot_seen") === "1";
-    } catch (_) {
-      seen = false;
-    }
-
-    if (!forceReplay && (seen || prefersReducedMotion)) {
-      if (els.bootOverlay) els.bootOverlay.classList.add("is-hidden");
-      triggerStampAndSummary();
-      return;
-    }
-
     if (!els.bootOverlay || !els.bootLines || !els.bootProgressBar) {
       triggerStampAndSummary();
       return;
     }
 
+    document.body.classList.add("boot-locked");
     els.bootOverlay.classList.remove("is-hidden");
     els.bootLines.innerHTML = "";
     els.bootProgressBar.style.width = "0%";
@@ -153,7 +143,7 @@
       { text: "> KHỞI TẠO THIẾT BỊ TEMPAD v4.05...", cls: "" },
       { text: `> TRUY XUẤT HỒ SƠ: ${data.profile.fullName.toUpperCase()} (${data.meta.variantCode})`, cls: "is-accent" },
       { text: "> ĐỒNG BỘ DỮ LIỆU AZUMI COSPLAY & 03 SHOW GUITAR ĐIỆN...", cls: "" },
-      { text: `> TRẠNG THÁI: ${data.meta.statusText} [SẴN SÀNG]`, cls: "is-ok" }
+      { text: `> TRẠNG THÁI: ${data.meta.statusText} — CHỜ XÁC NHẬN TRUY CẬP`, cls: "is-ok" }
     ];
 
     state.bootTimerIds.push(
@@ -172,8 +162,6 @@
         }, idx * 280)
       );
     });
-
-    state.bootTimerIds.push(setTimeout(finishBoot, 1550));
   }
 
   /* ---------------- HERO & TYPEWRITER & TILT ---------------- */
@@ -596,21 +584,27 @@
 
   function setupControls() {
     if (els.skipBootBtn) {
-      els.skipBootBtn.addEventListener("click", finishBoot);
+      els.skipBootBtn.addEventListener("click", () => finishBoot(true));
+    }
+    if (els.enterMutedBtn) {
+      els.enterMutedBtn.addEventListener("click", () => finishBoot(false));
     }
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (els.bootOverlay && !els.bootOverlay.classList.contains("is-hidden")) {
-          finishBoot();
+      if (els.bootOverlay && !els.bootOverlay.classList.contains("is-hidden")) {
+        if (e.key === "Enter") {
+          finishBoot(true);
+        } else if (e.key === "Escape") {
+          finishBoot(false);
         }
-        if (els.mascotBubble && !els.mascotBubble.hidden) {
-          els.mascotBubble.hidden = true;
-        }
+        return;
+      }
+      if (e.key === "Escape" && els.mascotBubble && !els.mascotBubble.hidden) {
+        els.mascotBubble.hidden = true;
       }
     });
 
     if (els.replayBootBtn) {
-      els.replayBootBtn.addEventListener("click", () => runBootSequence(true));
+      els.replayBootBtn.addEventListener("click", () => runBootSequence());
     }
 
     if (els.toggleCrtBtn) {
@@ -704,22 +698,17 @@
       state.audioFadeRaf = requestAnimationFrame(step);
     }
 
-    // Tự động thử phát ngay khi mở trang, và thử lại ở lần chạm/bấm/click đầu tiên nếu trình duyệt chặn autoplay
-    const gestureEvents = ["pointerdown", "click", "touchend", "keydown"];
-
-    function removeGestureListeners() {
-      gestureEvents.forEach((evt) => window.removeEventListener(evt, onFirstGesture, true));
-    }
-
-    function tryStartAudio(isUserGesture) {
-      if (state.userMutedAudio && !isUserGesture) return;
+    function startBgm() {
+      state.userMutedAudio = false;
+      if (state.bgmVolume <= 0.01) {
+        state.bgmVolume = 0.18;
+        if (slider) slider.value = "0.18";
+      }
       audio.volume = 0;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
           .then(() => {
-            state.userMutedAudio = false;
-            removeGestureListeners();
             updateAudioUI("playing");
             fadeVolumeTo(state.bgmVolume);
           })
@@ -729,22 +718,24 @@
       }
     }
 
+    function muteBgm() {
+      state.userMutedAudio = true;
+      if (state.audioFadeRaf) cancelAnimationFrame(state.audioFadeRaf);
+      audio.pause();
+      updateAudioUI("off");
+    }
+
+    state.startBgm = startBgm;
+    state.muteBgm = muteBgm;
+    updateAudioUI("off");
+
     toggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       if (audio.paused) {
-        state.userMutedAudio = false;
-        if (state.bgmVolume <= 0.01) {
-          state.bgmVolume = 0.18;
-          if (slider) slider.value = "0.18";
-        }
-        tryStartAudio(true);
+        startBgm();
         showToast("ĐÃ BẬT NHẠC NỀN TEMPAD (ÂM LƯỢNG VỪA NGHE)");
       } else {
-        state.userMutedAudio = true;
-        removeGestureListeners();
-        if (state.audioFadeRaf) cancelAnimationFrame(state.audioFadeRaf);
-        audio.pause();
-        updateAudioUI("off");
+        muteBgm();
         showToast("ĐÃ TẠM DỪNG NHẠC NỀN");
       }
     });
@@ -755,7 +746,7 @@
         if (state.audioFadeRaf) cancelAnimationFrame(state.audioFadeRaf);
         audio.volume = state.bgmVolume;
         if (state.bgmVolume > 0 && audio.paused && !state.userMutedAudio) {
-          tryStartAudio(true);
+          startBgm();
         } else if (state.bgmVolume === 0 && !audio.paused) {
           updateAudioUI("off");
         } else if (!audio.paused) {
@@ -763,17 +754,6 @@
         }
       });
     }
-
-    function onFirstGesture(e) {
-      if (toggleBtn.contains(e.target)) return;
-      if (audio.paused && !state.userMutedAudio) {
-        tryStartAudio(false);
-      }
-    }
-
-    gestureEvents.forEach((evt) => window.addEventListener(evt, onFirstGesture, true));
-
-    tryStartAudio(false);
   }
 
   /* ---------------- KHỞI CHẠY ---------------- */
@@ -788,5 +768,5 @@
   setupControls();
   setupAudio();
   initTimelineParticles();
-  runBootSequence(false);
+  runBootSequence();
 })();
