@@ -33,13 +33,51 @@
   />
   <meta name="twitter:image" content="https://thienasia.github.io/cv-tva/assets/og-preview.jpg" />
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nguyễn Lê Thiên Á",
+    "alternateName": ["Nguyen Le Thien A", "ThienAsia"],
+    "url": "https://thienasia.github.io/cv-tva/",
+    "image": "https://thienasia.github.io/cv-tva/assets/og-preview.jpg",
+    "jobTitle": "Event Management, Event Logistics & Marketing Management",
+    "birthDate": "2005-04-03",
+    "email": "mailto:otochinhlanh12@gmail.com",
+    "telephone": "+84788206721",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nha Trang",
+      "addressRegion": "Khánh Hòa",
+      "addressCountry": "VN"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Đại học Khánh Hòa",
+      "alternateName": "Khanh Hoa University"
+    },
+    "sameAs": [
+      "https://www.facebook.com/seep.docter",
+      "https://github.com/ThienAsia"
+    ],
+    "knowsAbout": [
+      "Event Management",
+      "Event Logistics",
+      "Marketing Management",
+      "Electric Guitar",
+      "CapCut",
+      "AI Coding"
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261227-8" />
+  <link rel="stylesheet" href="styles.css?v=20261227-9" />
 </head>
 <body class="crt-enabled">
   <!-- Lớp quét dòng CRT & vignette hổ phách tối giản (GPU-friendly) -->
@@ -52,8 +90,8 @@
     <div class="boot-terminal">
       <div class="boot-header">
         <span class="boot-dot"></span>
-        <span>HỆ THỐNG TEMPAD // CỔNG TRUY CẬP BIẾN THỂ</span>
-        <span class="boot-tagline">FOR ALL TIME. ALWAYS.</span>
+        <span data-i18n="bootHeader">HỆ THỐNG TEMPAD // CỔNG TRUY CẬP BIẾN THỂ</span>
+        <span class="boot-tagline" data-i18n="bootTagline">FOR ALL TIME. ALWAYS.</span>
       </div>
       <div class="boot-emblem-row" aria-hidden="true">
         <svg viewBox="0 0 84 40" width="76" height="36">
@@ -64,7 +102,7 @@
         </svg>
         <div class="boot-emblem-meta">
           <strong>NGUYỄN LÊ THIÊN Á</strong>
-          <span>VARIANT #030405-NA • HỒ SƠ ĐÃ SẴN SÀNG</span>
+          <span data-i18n="bootMeta">VARIANT #030405-NA • HỒ SƠ ĐÃ SẴN SÀNG</span>
         </div>
       </div>
       <div id="boot-lines" class="boot-lines"></div>
@@ -72,10 +110,10 @@
         <div id="boot-progress-bar" class="boot-progress-bar"></div>
       </div>
       <div class="boot-actions">
-        <button id="skip-boot-btn" type="button" class="tva-btn tva-btn-primary boot-enter-btn">
+        <button id="skip-boot-btn" type="button" class="tva-btn tva-btn-primary boot-enter-btn" data-i18n="bootEnter">
           MỞ HỒ SƠ &amp; BẬT NHẠC ▸
         </button>
-        <button id="enter-muted-btn" type="button" class="boot-muted-link">
+        <button id="enter-muted-btn" type="button" class="boot-muted-link" data-i18n="bootMuted">
           Vào xem không bật nhạc
         </button>
       </div>
@@ -86,18 +124,18 @@
   <div id="print-toolbar" class="print-toolbar" hidden>
     <div class="print-toolbar-inner">
       <div class="print-toolbar-info">
-        <strong>CHẾ ĐỘ BẢN IN CV (A4)</strong>
-        <span>Nền trắng sạch sẽ, đầy đủ kỹ năng &amp; tối ưu gửi nhà tuyển dụng</span>
+        <strong data-i18n="printBarTitle">CHẾ ĐỘ BẢN IN CV (A4)</strong>
+        <span data-i18n="printBarSub">Nền trắng sạch sẽ, đầy đủ kỹ năng &amp; tối ưu gửi nhà tuyển dụng</span>
       </div>
       <div class="print-toolbar-actions">
         <label class="print-photo-toggle">
           <input id="print-use-tva-photo" type="checkbox" />
-          <span>Dùng ảnh thẻ TVA thay ảnh gốc</span>
+          <span data-i18n="printUseTva">Dùng ảnh thẻ TVA thay ảnh gốc</span>
         </label>
-        <button id="trigger-print-btn" type="button" class="tva-btn tva-btn-primary">
+        <button id="trigger-print-btn" type="button" class="tva-btn tva-btn-primary" data-i18n="printNow">
           In / Lưu PDF ngay
         </button>
-        <button id="exit-print-btn" type="button" class="tva-btn tva-btn-ghost">
+        <button id="exit-print-btn" type="button" class="tva-btn tva-btn-ghost" data-i18n="printExit">
           Quay lại giao diện TVA
         </button>
       </div>
@@ -124,11 +162,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Điều hướng hồ sơ">
-        <a href="#hero-section" class="nav-link is-active">Hồ Sơ</a>
-        <a href="#timeline-section" class="nav-link">Dòng Thời Gian</a>
-        <a href="#skills-section" class="nav-link">Năng Lực</a>
-        <a href="#advantage-section" class="nav-link">Điểm Mạnh</a>
-        <a href="#contact-section" class="nav-link">Liên Hệ</a>
+        <a href="#hero-section" class="nav-link is-active" data-i18n="navProfile">Hồ Sơ</a>
+        <a href="#timeline-section" class="nav-link" data-i18n="navTimeline">Dòng Thời Gian</a>
+        <a href="#skills-section" class="nav-link" data-i18n="navSkills">Năng Lực</a>
+        <a href="#advantage-section" class="nav-link" data-i18n="navAdvantage">Điểm Mạnh</a>
+        <a href="#contact-section" class="nav-link" data-i18n="navContact">Liên Hệ</a>
       </nav>
 
       <div class="nav-controls">
@@ -149,6 +187,12 @@
             title="Chỉnh âm lượng nhạc nền"
           />
         </div>
+        <button id="lang-toggle-btn" type="button" class="tva-btn tva-btn-ghost tva-btn-mini" title="Chuyển ngôn ngữ Việt / Anh" aria-label="Chuyển ngôn ngữ Việt / Anh">
+          VI / EN
+        </button>
+        <button id="sfx-toggle-btn" type="button" class="tva-btn tva-btn-ghost tva-btn-mini desktop-only-ctrl" title="Bật hoặc tắt âm thanh cơ học TemPad">
+          SFX: BẬT
+        </button>
         <button id="toggle-crt-btn" type="button" class="tva-btn tva-btn-ghost tva-btn-mini desktop-only-ctrl" title="Bật hoặc tắt hiệu ứng màn hình CRT">
           CRT: BẬT
         </button>
@@ -156,8 +200,8 @@
           Intro
         </button>
         <button id="open-print-btn" type="button" class="tva-btn tva-btn-primary tva-btn-mini">
-          <span class="print-btn-full">Bản In / PDF</span>
-          <span class="print-btn-short">PDF</span>
+          <span class="print-btn-full" data-i18n="navPrintFull">Bản In / PDF</span>
+          <span class="print-btn-short" data-i18n="navPrintShort">PDF</span>
         </button>
         <button
           id="mobile-menu-btn"
@@ -168,7 +212,7 @@
           aria-label="Mở menu điều hướng"
         >
           <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>Mục</span>
+          <span data-i18n="navMenu">Mục</span>
         </button>
       </div>
     </div>
@@ -176,17 +220,23 @@
     <!-- Thanh điều hướng xổ xuống cho màn hình điện thoại -->
     <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
       <nav class="mobile-nav-links" aria-label="Điều hướng di động">
-        <a href="#hero-section" class="mobile-nav-link is-active">01 // Hồ Sơ</a>
-        <a href="#timeline-section" class="mobile-nav-link">02 // Dòng Thời Gian</a>
-        <a href="#skills-section" class="mobile-nav-link">03 // Năng Lực</a>
-        <a href="#advantage-section" class="mobile-nav-link">04 // Điểm Mạnh</a>
-        <a href="#contact-section" class="mobile-nav-link">05 // Liên Hệ</a>
+        <a href="#hero-section" class="mobile-nav-link is-active" data-i18n="mobProfile">01 // Hồ Sơ</a>
+        <a href="#timeline-section" class="mobile-nav-link" data-i18n="mobTimeline">02 // Dòng Thời Gian</a>
+        <a href="#skills-section" class="mobile-nav-link" data-i18n="mobSkills">03 // Năng Lực</a>
+        <a href="#advantage-section" class="mobile-nav-link" data-i18n="mobAdvantage">04 // Điểm Mạnh</a>
+        <a href="#contact-section" class="mobile-nav-link" data-i18n="mobContact">05 // Liên Hệ</a>
       </nav>
       <div class="mobile-drawer-tools">
+        <button id="mobile-lang-toggle-btn" type="button" class="tva-btn tva-btn-mini tva-btn-ghost">
+          VI / EN
+        </button>
+        <button id="mobile-sfx-toggle-btn" type="button" class="tva-btn tva-btn-mini tva-btn-ghost">
+          SFX: BẬT
+        </button>
         <button id="mobile-toggle-crt-btn" type="button" class="tva-btn tva-btn-mini tva-btn-ghost">
           CRT: BẬT
         </button>
-        <button id="mobile-replay-boot-btn" type="button" class="tva-btn tva-btn-mini tva-btn-ghost">
+        <button id="mobile-replay-boot-btn" type="button" class="tva-btn tva-btn-mini tva-btn-ghost" data-i18n="mobReplay">
           Chạy lại Intro
         </button>
       </div>
@@ -309,8 +359,8 @@
             <!-- Con dấu kim loại xác nhận -->
             <div class="variant-seal-wrap metal-seal-wrap">
               <div id="tva-stamp" class="tva-stamp">
-                <span>ĐÃ XÁC NHẬN</span>
-                <small>TVA // TIMELINE</small>
+                <span data-i18n="stampTop">ĐÃ XÁC NHẬN</span>
+                <small data-i18n="stampSub">TVA // TIMELINE</small>
               </div>
             </div>
           </article>
@@ -332,17 +382,17 @@
 
           <div class="summary-terminal">
             <div class="terminal-bar">
-              <span>BẢN TÓM TẮT HỒ SƠ BIẾN THỂ</span>
-              <span class="terminal-live">● ĐỒNG BỘ</span>
+              <span data-i18n="heroSummaryBar">BẢN TÓM TẮT HỒ SƠ BIẾN THỂ</span>
+              <span class="terminal-live" data-i18n="heroLive">● ĐỒNG BỘ</span>
             </div>
             <p id="hero-summary" class="hero-summary"></p>
           </div>
 
           <div class="hero-actions">
-            <a href="#timeline-section" class="tva-btn tva-btn-primary">
+            <a href="#timeline-section" class="tva-btn tva-btn-primary" data-i18n="heroExplore">
               Khám Phá Dòng Thời Gian
             </a>
-            <button id="hero-print-btn" type="button" class="tva-btn tva-btn-ghost">
+            <button id="hero-print-btn" type="button" class="tva-btn tva-btn-ghost" data-i18n="heroExport">
               Xuất CV Bản In (PDF)
             </button>
           </div>
@@ -354,10 +404,10 @@
     <section id="timeline-section" class="timeline-section tva-panel">
       <div class="section-head">
         <div>
-          <span class="section-kicker">CHRONOMONITOR MK-IV // HỒ SƠ DÒNG THỜI GIAN</span>
-          <h2 class="section-title">Dòng Thời Gian Kinh Nghiệm &amp; Học Vấn</h2>
+          <span class="section-kicker" data-i18n="timelineKicker">CHRONOMONITOR MK-IV // HỒ SƠ DÒNG THỜI GIAN</span>
+          <h2 class="section-title" data-i18n="timelineTitle">Dòng Thời Gian Kinh Nghiệm &amp; Học Vấn</h2>
         </div>
-        <p class="section-hint">Bấm vào điểm nút trên màn hình hoặc thẻ bên dưới để xem chi tiết &amp; ảnh.</p>
+        <p class="section-hint" data-i18n="timelineHint">Bấm vào điểm nút trên màn hình hoặc thẻ bên dưới để xem chi tiết &amp; ảnh.</p>
       </div>
 
       <!-- Khung màn hình Chronomonitor lõm kiểu CRT thập niên 70 -->
@@ -473,14 +523,14 @@
     <section id="skills-section" class="skills-section tva-panel">
       <div class="section-head">
         <div>
-          <span class="section-kicker">TRANG BỊ TEMPAD // BỘ KỸ NĂNG CHUYÊN MÔN</span>
-          <h2 class="section-title">Năng Lực Tổ Chức, Sân Khấu &amp; Công Nghệ</h2>
+          <span class="section-kicker" data-i18n="skillsKicker">TRANG BỊ TEMPAD // BỘ KỸ NĂNG CHUYÊN MÔN</span>
+          <h2 class="section-title" data-i18n="skillsTitle">Năng Lực Tổ Chức, Sân Khấu &amp; Công Nghệ</h2>
         </div>
         <div id="skill-filters" class="skill-filters" role="tablist" aria-label="Lọc nhóm kỹ năng">
-          <button type="button" class="filter-chip is-active" data-filter="all">Tất cả</button>
-          <button type="button" class="filter-chip" data-filter="events">Sự kiện &amp; Hậu cần</button>
-          <button type="button" class="filter-chip" data-filter="marketing">Marketing &amp; Sân khấu</button>
-          <button type="button" class="filter-chip" data-filter="tech">Công cụ &amp; Code AI</button>
+          <button type="button" class="filter-chip is-active" data-filter="all" data-i18n="filterAll">Tất cả</button>
+          <button type="button" class="filter-chip" data-filter="events" data-i18n="filterEvents">Sự kiện &amp; Hậu cần</button>
+          <button type="button" class="filter-chip" data-filter="marketing" data-i18n="filterMarketing">Marketing &amp; Sân khấu</button>
+          <button type="button" class="filter-chip" data-filter="tech" data-i18n="filterTech">Công cụ &amp; Code AI</button>
         </div>
       </div>
 
@@ -491,8 +541,8 @@
     <section id="advantage-section" class="advantage-section tva-panel">
       <div class="section-head">
         <div>
-          <span class="section-kicker">PHÂN TÍCH GIÁ TRỊ CỘNG HƯỞNG</span>
-          <h2 class="section-title">Điểm Khác Biệt Của Thiên Á</h2>
+          <span class="section-kicker" data-i18n="advKicker">PHÂN TÍCH GIÁ TRỊ CỘNG HƯỞNG</span>
+          <h2 class="section-title" data-i18n="advTitle">Điểm Khác Biệt Của Thiên Á</h2>
         </div>
       </div>
       <div id="advantages-grid" class="advantages-grid"></div>
@@ -502,10 +552,10 @@
     <section id="contact-section" class="contact-section tva-panel">
       <div class="section-head">
         <div>
-          <span class="section-kicker">TRẠM PHÁT TÍN HIỆU TEMPAD // KẾT NỐI TRỰC TIẾP</span>
-          <h2 class="section-title">Liên Hệ Hợp Tác &amp; Tuyển Dụng</h2>
+          <span class="section-kicker" data-i18n="contactKicker">TRẠM PHÁT TÍN HIỆU TEMPAD // KẾT NỐI TRỰC TIẾP</span>
+          <h2 class="section-title" data-i18n="contactTitle">Liên Hệ Hợp Tác &amp; Tuyển Dụng</h2>
         </div>
-        <p class="section-hint">Bấm sao chép nhanh hoặc mở liên kết trực tiếp</p>
+        <p class="section-hint" data-i18n="contactHint">Bấm sao chép nhanh hoặc mở liên kết trực tiếp</p>
       </div>
       <div id="contacts-grid" class="contacts-grid"></div>
     </section>
@@ -517,10 +567,10 @@
       <span class="footer-motto">FOR ALL TIME. ALWAYS.</span>
     </div>
     <div class="footer-credits">
-      <p>
+      <p data-i18n="footerRights">
         <strong>Ghi chú bản quyền &amp; mục đích sử dụng:</strong> Trang web này là hồ sơ CV cá nhân phi thương mại (Non-commercial Personal Portfolio). Giao diện lấy cảm hứng nghệ thuật từ series <em>Loki (TVA)</em>; toàn bộ biểu tượng, đồ họa UI được thiết kế riêng.
       </p>
-      <p>
+      <p data-i18n="footerMusic">
         Nhạc nền: <em>"The End of the World"</em> — Skeeter Davis (bản quyền âm nhạc thuộc về nghệ sĩ và đơn vị phát hành gốc, chỉ sử dụng cho mục đích trải nghiệm hồ sơ cá nhân, không thương mại hóa).
       </p>
     </div>
@@ -529,15 +579,15 @@
   <!-- Linh vật đồng hồ Chrono-Guide phong cách TVA (SVG tự vẽ) -->
   <div id="chrono-mascot" class="chrono-mascot">
     <div id="mascot-bubble" class="mascot-bubble" hidden>
-      <div class="mascot-bubble-title">TRỢ LÝ THỜI GIAN TVA</div>
-      <p>
+      <div class="mascot-bubble-title" data-i18n="mascotTitle">TRỢ LÝ THỜI GIAN TVA</div>
+      <p data-i18n="mascotBody">
         Chào bạn! Bạn có thể bấm vào từng mốc trên <strong>Chronomonitor</strong> để xem chi tiết &amp; phóng to ảnh show, hoặc bấm nút bên dưới để xuất CV bản trắng 1 trang A4 gửi nhà tuyển dụng.
       </p>
       <div class="mascot-bubble-actions">
-        <button id="mascot-print-btn" type="button" class="tva-btn tva-btn-primary tva-btn-mini">
+        <button id="mascot-print-btn" type="button" class="tva-btn tva-btn-primary tva-btn-mini" data-i18n="mascotPrint">
           Xuất PDF ngay
         </button>
-        <button id="mascot-close-btn" type="button" class="tva-btn tva-btn-ghost tva-btn-mini">
+        <button id="mascot-close-btn" type="button" class="tva-btn tva-btn-ghost tva-btn-mini" data-i18n="mascotClose">
           Đóng
         </button>
       </div>
@@ -571,8 +621,8 @@
     <div class="lightbox-backdrop" data-lightbox-close></div>
     <div class="lightbox-frame">
       <div class="lightbox-bar">
-        <span class="lightbox-kicker">TƯ LIỆU LƯU TRỮ // EVIDENCE VIEWER</span>
-        <button id="lightbox-close-btn" type="button" class="tva-btn tva-btn-mini tva-btn-ghost" aria-label="Đóng xem ảnh">
+        <span class="lightbox-kicker" data-i18n="lightboxKicker">TƯ LIỆU LƯU TRỮ // EVIDENCE VIEWER</span>
+        <button id="lightbox-close-btn" type="button" class="tva-btn tva-btn-mini tva-btn-ghost" aria-label="Đóng xem ảnh" data-i18n="lightboxClose">
           Đóng ✕
         </button>
       </div>
@@ -594,7 +644,7 @@
   <!-- Thông báo Toast kiểu TVA -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script src="data.js?v=20261227-8"></script>
-  <script src="app.js?v=20261227-8"></script>
+  <script src="data.js?v=20261227-9"></script>
+  <script src="app.js?v=20261227-9"></script>
 </body>
 </html>
