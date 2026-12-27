@@ -40,6 +40,7 @@ window.CV_DATA = {
       role: "Phụ trách Hậu cần (Event Logistics)",
       location: "Nha Trang, Khánh Hòa",
       badge: "HẬU CẦN HIỆN TRƯỜNG",
+      teaser: "Lo vật tư, hậu trường, check-in và xử lý phát sinh tại hiện trường.",
       summary:
         "Tham gia đội ngũ tổ chức sự kiện cộng đồng cosplay & văn hóa Nhật Bản tại Nha Trang, đảm bảo khâu hậu cần vận hành thông suốt từ khâu chuẩn bị đến khi kết thúc chương trình.",
       highlights: [
@@ -58,6 +59,7 @@ window.CV_DATA = {
       role: "Guitarist — Trình diễn sân khấu (3 Shows)",
       location: "Nha Trang",
       badge: "03 SHOW ÂM NHẠC",
+      teaser: "Acoustic Night tại Kh'om Coffee, 08/06/2025. Có poster và ảnh.",
       summary:
         "Trực tiếp đứng trên sân khấu biểu diễn guitar điện qua 3 chương trình âm nhạc, tích lũy cảm quan sân khấu sắc bén và khả năng phối hợp nhịp nhàng cùng ban tổ chức và đội kỹ thuật âm thanh.",
       highlights: [
@@ -91,6 +93,7 @@ window.CV_DATA = {
       role: "Sinh viên ngành Quản trị Marketing",
       location: "Nha Trang, Khánh Hòa",
       badge: "QUẢN TRỊ MARKETING",
+      teaser: "Từ 2023. Truyền thông sự kiện, dựng video CapCut, làm web bằng Code AI.",
       summary:
         "Trang bị nền tảng bài bản về hành vi khách hàng, chiến lược thương hiệu và truyền thông tích hợp để biến mỗi sự kiện thành một điểm chạm thương hiệu hiệu quả.",
       highlights: [

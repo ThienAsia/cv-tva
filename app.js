@@ -265,6 +265,8 @@
           <span class="tab-code">${escapeHtml(item.code)}</span>
           <span class="tab-title">${escapeHtml(item.title)}</span>
           <span class="tab-role">${escapeHtml(item.role)}</span>
+          <span class="tab-teaser">${escapeHtml(item.teaser)}</span>
+          <span class="tab-cta" aria-hidden="true"></span>
         </button>`
       )
       .join("");
@@ -273,11 +275,23 @@
       btn.addEventListener("click", () => {
         const idx = Number(btn.getAttribute("data-timeline-idx"));
         selectTimelineItem(idx);
+        if (window.matchMedia("(max-width: 960px)").matches) scrollToDetail();
       });
+    });
+    els.timelineDetail.addEventListener("click", (e) => {
+      const next = e.target.closest("[data-next-idx]");
+      if (!next) return;
+      selectTimelineItem(Number(next.dataset.nextIdx));
+      els.timelineSelector.children[state.activeTimelineIndex].focus({ preventScroll: true });
+      scrollToDetail();
     });
 
     renderTimelineDetail(state.activeTimelineIndex);
     renderTimelinePrintAll();
+  }
+
+  function scrollToDetail() {
+    els.timelineDetail.scrollIntoView({ block: "start" });
   }
 
   function selectTimelineItem(idx) {
@@ -329,6 +343,8 @@
       ? `<p class="detail-note">${escapeHtml(item.editableNote)}</p>`
       : "";
 
+    const nextIdx = (idx + 1) % data.timeline.length;
+
     els.timelineDetail.innerHTML = `
       <div class="detail-top">
         <div>
@@ -347,6 +363,9 @@
       <div class="tag-row">
         ${item.tags.map((t) => `<span class="tva-tag">${escapeHtml(t)}</span>`).join("")}
       </div>
+      <button type="button" class="tva-btn tva-btn-primary detail-next" data-next-idx="${nextIdx}">
+        Xem tiếp: ${escapeHtml(data.timeline[nextIdx].title)} ▸
+      </button>
     `;
   }
 
