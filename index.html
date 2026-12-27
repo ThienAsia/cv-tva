@@ -14,28 +14,45 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261227-4" />
+  <link rel="stylesheet" href="styles.css?v=20261227-5" />
 </head>
 <body class="crt-enabled">
   <!-- Lớp nhiễu & quét dòng CRT cổ điển -->
   <div class="crt-overlay" aria-hidden="true"></div>
   <div class="crt-vignette" aria-hidden="true"></div>
 
-  <!-- Màn hình khởi động TemPad -->
-  <div id="boot-overlay" class="boot-overlay" role="dialog" aria-label="Khởi tạo hồ sơ TemPad TVA">
+  <!-- Màn hình khởi động TemPad (nhấn để vào & kích hoạt nhạc nền) -->
+  <div id="boot-overlay" class="boot-overlay" role="dialog" aria-modal="true" aria-label="Cổng truy cập hồ sơ TemPad TVA">
     <div class="boot-beam" aria-hidden="true"></div>
     <div class="boot-terminal">
       <div class="boot-header">
         <span class="boot-dot"></span>
-        <span>HỆ THỐNG TEMPAD // BỘ PHẬN HỒ SƠ BIẾN THỂ</span>
+        <span>HỆ THỐNG TEMPAD // CỔNG TRUY CẬP BIẾN THỂ</span>
+      </div>
+      <div class="boot-emblem-row" aria-hidden="true">
+        <svg viewBox="0 0 84 40" width="76" height="36">
+          <rect x="2" y="2" width="80" height="36" rx="5" fill="#1E140B" stroke="#FF922E" stroke-width="2.5" />
+          <path d="M12 11 H29 M20.5 11 V29" stroke="#FF922E" stroke-width="4" stroke-linecap="square" />
+          <path d="M33 11 L42 29 L51 11" fill="none" stroke="#FF922E" stroke-width="4" stroke-linejoin="miter" />
+          <path d="M54 29 L63 11 L72 29 M57.5 23 H68.5" fill="none" stroke="#FF922E" stroke-width="3.6" stroke-linejoin="miter" />
+        </svg>
+        <div class="boot-emblem-meta">
+          <strong>NGUYỄN LÊ THIÊN Á</strong>
+          <span>VARIANT #030405-NA • HỒ SƠ ĐÃ SẴN SÀNG</span>
+        </div>
       </div>
       <div id="boot-lines" class="boot-lines"></div>
       <div class="boot-progress-track">
         <div id="boot-progress-bar" class="boot-progress-bar"></div>
       </div>
-      <button id="skip-boot-btn" type="button" class="tva-btn tva-btn-ghost boot-skip-btn">
-        Bỏ qua khởi động [ESC]
-      </button>
+      <div class="boot-actions">
+        <button id="skip-boot-btn" type="button" class="tva-btn tva-btn-primary boot-enter-btn">
+          MỞ HỒ SƠ &amp; BẬT NHẠC ▸
+        </button>
+        <button id="enter-muted-btn" type="button" class="boot-muted-link">
+          Vào xem không bật nhạc
+        </button>
+      </div>
     </div>
   </div>
 
@@ -455,12 +472,12 @@
   </div>
 
   <!-- Nhạc nền phong cách cổ điển TVA -->
-  <audio id="bgm-audio" src="assets/bgm.mp3" autoplay loop preload="auto"></audio>
+  <audio id="bgm-audio" src="assets/bgm.mp3" loop preload="auto"></audio>
 
   <!-- Thông báo Toast kiểu TVA -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script src="data.js?v=20261227-4"></script>
-  <script src="app.js?v=20261227-4"></script>
+  <script src="data.js?v=20261227-5"></script>
+  <script src="app.js?v=20261227-5"></script>
 </body>
 </html>
