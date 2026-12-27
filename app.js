@@ -704,6 +704,13 @@
       state.audioFadeRaf = requestAnimationFrame(step);
     }
 
+    // Tự động thử phát ngay khi mở trang, và thử lại ở lần chạm/bấm/click đầu tiên nếu trình duyệt chặn autoplay
+    const gestureEvents = ["pointerdown", "click", "touchend", "keydown"];
+
+    function removeGestureListeners() {
+      gestureEvents.forEach((evt) => window.removeEventListener(evt, onFirstGesture, true));
+    }
+
     function tryStartAudio(isUserGesture) {
       if (state.userMutedAudio && !isUserGesture) return;
       audio.volume = 0;
@@ -712,6 +719,7 @@
         playPromise
           .then(() => {
             state.userMutedAudio = false;
+            removeGestureListeners();
             updateAudioUI("playing");
             fadeVolumeTo(state.bgmVolume);
           })
@@ -733,6 +741,7 @@
         showToast("ĐÃ BẬT NHẠC NỀN TEMPAD (ÂM LƯỢNG VỪA NGHE)");
       } else {
         state.userMutedAudio = true;
+        removeGestureListeners();
         if (state.audioFadeRaf) cancelAnimationFrame(state.audioFadeRaf);
         audio.pause();
         updateAudioUI("off");
@@ -755,18 +764,14 @@
       });
     }
 
-    // Tự động bật êm dịu ở thao tác chạm/bấm đầu tiên nếu trình duyệt chặn autoplay
     function onFirstGesture(e) {
       if (toggleBtn.contains(e.target)) return;
       if (audio.paused && !state.userMutedAudio) {
         tryStartAudio(false);
       }
-      window.removeEventListener("pointerdown", onFirstGesture, true);
-      window.removeEventListener("keydown", onFirstGesture, true);
     }
 
-    window.addEventListener("pointerdown", onFirstGesture, true);
-    window.addEventListener("keydown", onFirstGesture, true);
+    gestureEvents.forEach((evt) => window.addEventListener(evt, onFirstGesture, true));
 
     tryStartAudio(false);
   }
