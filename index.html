@@ -111,15 +111,96 @@
       <div class="panel-corner br" aria-hidden="true"></div>
 
       <div class="hero-grid">
-        <!-- Cột trái: Thẻ ID Variant tương tác 3D -->
+        <!-- Cột trái: Thẻ ID Kim Loại TVA tương tác 3D -->
         <div class="variant-card-stage">
-          <article id="variant-card" class="variant-card" aria-label="Thẻ định danh Variant TVA">
+          <article id="variant-card" class="variant-card tva-metal-card" aria-label="Thẻ định danh kim loại Variant TVA">
             <div class="variant-card-glare" aria-hidden="true"></div>
-            <div class="variant-card-header">
-              <span>HỒ SƠ BIẾN THỂ</span>
+            <div class="metal-sheen" aria-hidden="true"></div>
+
+            <!-- Khung chi tiết Art-Deco kim loại khắc nổi -->
+            <svg class="tva-metal-chrome" viewBox="0 0 320 510" aria-hidden="true">
+              <defs>
+                <linearGradient id="metalDarkSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2a2420" />
+                  <stop offset="45%" stop-color="#110d0a" />
+                  <stop offset="78%" stop-color="#211b17" />
+                  <stop offset="100%" stop-color="#090705" />
+                </linearGradient>
+                <linearGradient id="metalBronzeRelief" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f8ce8a" />
+                  <stop offset="40%" stop-color="#c97a32" />
+                  <stop offset="100%" stop-color="#7a4214" />
+                </linearGradient>
+              </defs>
+
+              <!-- Viền mạch Art-Deco góc trên trái & phải -->
+              <path d="M10 112 V18 Q10 10 18 10 H48 L60 22 H260 L272 10 H302 Q310 10 310 18 V112 L294 128 V72 L276 54 H44 L26 72 V128 Z" fill="url(#metalDarkSteel)" />
+              <path d="M16 105 V22 H44 M304 105 V22 H276 M22 66 H102 M218 66 H298 M28 74 H88 M232 74 H292" fill="none" stroke="url(#metalBronzeRelief)" stroke-width="1.3" opacity="0.72" />
+
+              <!-- Thanh chữ TIME VARIANCE AUTHORITY khắc chìm -->
+              <rect x="44" y="16" width="232" height="24" rx="2" fill="url(#metalDarkSteel)" stroke="#e09c56" stroke-width="0.9" stroke-opacity="0.55" />
+              <text x="160" y="32" text-anchor="middle" fill="#e9b879" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" letter-spacing="2.2">TIME VARIANCE AUTHORITY</text>
+
+              <!-- Đường rãnh mã số biến thể -->
+              <line x1="22" y1="60" x2="72" y2="60" stroke="#16110d" stroke-width="3" />
+              <line x1="248" y1="60" x2="298" y2="60" stroke="#16110d" stroke-width="3" />
+              <rect x="82" y="49" width="156" height="20" rx="3" fill="url(#metalDarkSteel)" stroke="#d99148" stroke-width="0.8" stroke-opacity="0.45" />
+
+              <!-- Biểu tượng TVA Art-Deco dập nổi bằng thép đen -->
+              <g transform="translate(38, 76)" filter="drop-shadow(0 1px 0 rgba(255,216,158,0.45))">
+                <!-- Chữ T -->
+                <path d="M14 14 H82 V33 H57 V94 H34 V33 H14 Z" fill="url(#metalDarkSteel)" />
+                <path d="M14 14 L24 24 V14 Z" fill="#c97a32" opacity="0.25" />
+                <!-- Chữ V -->
+                <path d="M74 14 H98 L122 66 L146 14 H170 L132 94 H112 Z" fill="url(#metalDarkSteel)" />
+                <!-- Chữ A -->
+                <path d="M150 94 L188 14 H210 L246 94 H219 L211 75 H176 L168 94 Z M184 57 H204 L194 33 Z" fill="url(#metalDarkSteel)" />
+                <!-- Gạch nhấn hình học bên trong V/A -->
+                <polygon points="109,14 135,14 122,42" fill="none" stroke="url(#metalBronzeRelief)" stroke-width="2.2" />
+              </g>
+
+              <!-- Vòm khung thép bao quanh cửa sổ ảnh -->
+              <path d="M10 496 Q10 502 18 502 H302 Q310 502 310 496 V220 Q310 192 276 186 H44 Q10 192 10 220 Z" fill="url(#metalDarkSteel)" />
+              <path d="M16 492 V224 Q16 198 46 192 H274 Q304 198 304 224 V492" fill="none" stroke="url(#metalBronzeRelief)" stroke-width="1.2" opacity="0.48" />
+
+              <!-- Cột tam giác Art-Deco hai bên -->
+              <g fill="url(#metalBronzeRelief)">
+                <polygon points="22,226 38,236 22,246" />
+                <polygon points="38,248 22,258 38,268" />
+                <polygon points="22,270 38,280 22,290" />
+                <polygon points="38,292 22,302 38,312" />
+                <polygon points="22,314 38,324 22,334" />
+                <polygon points="38,336 22,346 38,356" />
+                <polygon points="22,358 38,368 22,378" />
+                <polygon points="38,380 22,390 38,400" />
+                <polygon points="22,402 38,412 22,422" />
+
+                <polygon points="298,226 282,236 298,246" />
+                <polygon points="282,248 298,258 282,268" />
+                <polygon points="298,270 282,280 298,290" />
+                <polygon points="282,292 298,302 282,312" />
+                <polygon points="298,314 282,324 298,334" />
+                <polygon points="282,336 298,346 282,356" />
+                <polygon points="298,358 282,368 298,378" />
+                <polygon points="282,380 298,390 282,400" />
+                <polygon points="298,402 282,412 298,422" />
+              </g>
+
+              <!-- Chân đế Art-Deco đối xứng phía dưới -->
+              <g fill="url(#metalBronzeRelief)">
+                <path d="M22 448 H94 V458 H42 V466 H94 V496 H72 V476 H22 Z" />
+                <path d="M104 448 H154 V496 H134 V464 H104 Z" />
+                <path d="M216 448 H166 V496 H186 V464 H216 Z" />
+                <path d="M298 448 H226 V458 H278 V466 H226 V496 H248 V476 H298 Z" />
+              </g>
+            </svg>
+
+            <!-- Mã biến thể nằm chính giữa rãnh khắc -->
+            <div class="metal-serial-plate">
               <span id="card-variant-id">030405-NA</span>
             </div>
 
+            <!-- Cửa sổ ảnh thẻ kim loại khoét lõm -->
             <div class="variant-photo-frame">
               <img
                 id="portrait-img"
@@ -134,45 +215,11 @@
               </div>
             </div>
 
-            <div class="variant-card-footer">
-              <div class="variant-barcode" aria-hidden="true">
-                <svg viewBox="0 0 180 28" width="100%" height="26">
-                  <g fill="#FF922E">
-                    <rect x="2" y="2" width="3" height="24" />
-                    <rect x="8" y="2" width="1.5" height="24" />
-                    <rect x="13" y="2" width="4" height="24" />
-                    <rect x="20" y="2" width="2" height="24" />
-                    <rect x="26" y="2" width="5" height="24" />
-                    <rect x="34" y="2" width="2" height="24" />
-                    <rect x="39" y="2" width="1.5" height="24" />
-                    <rect x="44" y="2" width="4" height="24" />
-                    <rect x="52" y="2" width="3" height="24" />
-                    <rect x="58" y="2" width="1.5" height="24" />
-                    <rect x="63" y="2" width="5" height="24" />
-                    <rect x="72" y="2" width="2" height="24" />
-                    <rect x="78" y="2" width="4" height="24" />
-                    <rect x="85" y="2" width="2" height="24" />
-                    <rect x="91" y="2" width="3" height="24" />
-                    <rect x="98" y="2" width="1.5" height="24" />
-                    <rect x="104" y="2" width="4" height="24" />
-                    <rect x="112" y="2" width="2.5" height="24" />
-                    <rect x="118" y="2" width="5" height="24" />
-                    <rect x="127" y="2" width="2" height="24" />
-                    <rect x="133" y="2" width="3.5" height="24" />
-                    <rect x="140" y="2" width="1.5" height="24" />
-                    <rect x="145" y="2" width="4" height="24" />
-                    <rect x="153" y="2" width="2" height="24" />
-                    <rect x="159" y="2" width="4.5" height="24" />
-                    <rect x="167" y="2" width="2" height="24" />
-                    <rect x="173" y="2" width="5" height="24" />
-                  </g>
-                </svg>
-              </div>
-              <div class="variant-seal-wrap">
-                <div id="tva-stamp" class="tva-stamp">
-                  <span>ĐÃ XÁC NHẬN</span>
-                  <small>TVA // TIMELINE</small>
-                </div>
+            <!-- Con dấu kim loại xác nhận -->
+            <div class="variant-seal-wrap metal-seal-wrap">
+              <div id="tva-stamp" class="tva-stamp">
+                <span>ĐÃ XÁC NHẬN</span>
+                <small>TVA // TIMELINE</small>
               </div>
             </div>
           </article>
