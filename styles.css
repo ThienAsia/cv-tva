@@ -436,63 +436,142 @@ body.crt-enabled .crt-vignette {
   color: var(--tan-muted);
 }
 
-/* ---------------- HERO & THẺ VARIANT 3D ---------------- */
+/* ---------------- HERO & THẺ KIM LOẠI VARIANT 3D ---------------- */
 .hero-grid {
   display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 30px;
+  grid-template-columns: 332px 1fr;
+  gap: 32px;
   align-items: center;
 }
 
 .variant-card-stage {
-  perspective: 950px;
+  perspective: 1050px;
 }
 
 .variant-card {
   position: relative;
-  padding: 14px;
-  border-radius: 10px;
-  border: 2px solid var(--amber);
-  background: linear-gradient(160deg, #271b11 0%, #150e09 100%);
-  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 146, 46, 0.18);
+  width: min(320px, 100%);
+  aspect-ratio: 320 / 510;
+  margin: 0 auto;
+  border-radius: 16px;
+  border: 2px solid #d48c44;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.06) 0px,
+      rgba(0, 0, 0, 0.06) 1px,
+      transparent 1px,
+      transparent 2px
+    ),
+    linear-gradient(
+      135deg,
+      #7c4a1d 0%,
+      #cf843a 18%,
+      #f6c982 32%,
+      #b76a25 48%,
+      #6a3b15 68%,
+      #d68b40 86%,
+      #593111 100%
+    );
+  box-shadow:
+    0 26px 52px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(216, 134, 52, 0.22),
+    inset 0 2px 2px rgba(255, 232, 185, 0.7),
+    inset 0 -3px 5px rgba(20, 10, 4, 0.88);
   transform-style: preserve-3d;
   transition: transform 0.16s ease-out, box-shadow 0.3s ease;
   overflow: hidden;
+}
+
+.tva-metal-chrome {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .variant-card-glare {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 184, 102, 0.22), transparent 58%);
+  z-index: 5;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 30%),
+    rgba(255, 236, 198, 0.34) 0%,
+    rgba(255, 184, 102, 0.1) 35%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.22s ease;
 }
 
 .variant-card:hover .variant-card-glare {
   opacity: 1;
 }
 
-.variant-card-header {
+.metal-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: -40% -60%;
+  z-index: 4;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 238, 200, 0.16) 49%,
+    rgba(255, 248, 228, 0.32) 51%,
+    transparent 60%
+  );
+  transform: translateX(-65%);
+  animation: metal-glint 6.5s ease-in-out infinite;
+}
+
+@keyframes metal-glint {
+  0%, 62% { transform: translateX(-65%); }
+  85%, 100% { transform: translateX(65%); }
+}
+
+.metal-serial-plate {
+  position: absolute;
+  top: 9.8%;
+  left: 26%;
+  right: 26%;
+  height: 3.6%;
+  z-index: 2;
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: clamp(0.62rem, 1.8vw, 0.72rem);
   font-weight: 700;
-  color: #160e07;
-  background: var(--amber);
-  padding: 5px 9px;
-  border-radius: 4px;
-  margin-bottom: 10px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
+  color: #f4c887;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
 }
 
 .variant-photo-frame {
-  position: relative;
-  aspect-ratio: 3 / 4;
+  position: absolute;
+  top: 40%;
+  left: 16.25%;
+  width: 67.5%;
+  height: 45.5%;
+  z-index: 2;
   border-radius: 6px;
   overflow: hidden;
-  border: 1px solid var(--border-strong);
+  border: 2px solid #c67d37;
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 220, 165, 0.45);
   background: #120c07;
 }
 
@@ -500,7 +579,7 @@ body.crt-enabled .crt-vignette {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 14%;
   display: block;
 }
 
@@ -508,7 +587,7 @@ body.crt-enabled .crt-vignette {
   position: absolute;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2.5px;
   background: linear-gradient(90deg, transparent, var(--timeline-mint), var(--amber-bright), transparent);
   box-shadow: 0 0 14px var(--timeline-mint);
   animation: scan-sweep 3.4s ease-in-out infinite;
@@ -523,51 +602,46 @@ body.crt-enabled .crt-vignette {
 
 .photo-reticle {
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.6rem;
   color: var(--amber-bright);
-  background: rgba(15, 11, 8, 0.72);
-  padding: 3px 7px;
-  border-radius: 4px;
+  background: rgba(15, 11, 8, 0.78);
+  padding: 2px 6px;
+  border-radius: 3px;
   border: 1px solid rgba(255, 146, 46, 0.35);
 }
 
-.variant-card-footer {
-  position: relative;
-  margin-top: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.variant-barcode {
-  flex: 1;
+.metal-seal-wrap {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 3;
 }
 
 .tva-stamp {
-  padding: 5px 8px;
-  border: 2px solid var(--nexus-red);
+  padding: 4px 8px;
+  border: 2px solid #f0654a;
   border-radius: 5px;
-  color: var(--nexus-red);
+  color: #ff8e75;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
-  transform: rotate(-7deg) scale(1);
-  background: rgba(229, 72, 59, 0.08);
+  transform: rotate(-8deg) scale(1);
+  background: rgba(20, 10, 6, 0.86);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
   opacity: 0;
 }
 
 .tva-stamp small {
   display: block;
-  font-size: 0.58rem;
+  font-size: 0.54rem;
   opacity: 0.85;
 }
 
@@ -578,7 +652,7 @@ body.crt-enabled .crt-vignette {
 @keyframes stamp-slam {
   0% { opacity: 0; transform: rotate(-18deg) scale(2.4); }
   70% { opacity: 1; transform: rotate(-5deg) scale(0.94); }
-  100% { opacity: 1; transform: rotate(-7deg) scale(1); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
 }
 
 .eyebrow-row {
@@ -1335,8 +1409,10 @@ body.print-preview .chrono-mascot,
 body.print-preview .tva-footer,
 body.print-preview .scan-laser,
 body.print-preview .photo-reticle,
-body.print-preview .variant-card-header,
-body.print-preview .variant-card-footer,
+body.print-preview .tva-metal-chrome,
+body.print-preview .metal-serial-plate,
+body.print-preview .metal-seal-wrap,
+body.print-preview .metal-sheen,
 body.print-preview .variant-card-glare,
 body.print-preview .hero-actions,
 body.print-preview .sacred-visual-box,
@@ -1378,15 +1454,25 @@ body.print-preview .hero-grid {
 }
 
 body.print-preview .variant-card {
+  width: 112px;
+  height: auto;
   padding: 0;
   border: 1.5px solid #2b323c;
+  border-radius: 4px;
   box-shadow: none;
   background: #ffffff;
   transform: none !important;
 }
 
 body.print-preview .variant-photo-frame {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
   border: none;
+  box-shadow: none;
   border-radius: 4px;
 }
 
@@ -1620,7 +1706,8 @@ body.print-preview .contact-value {
   }
 
   .variant-card-stage {
-    max-width: 310px;
+    width: 100%;
+    max-width: 320px;
     margin: 0 auto;
   }
 
